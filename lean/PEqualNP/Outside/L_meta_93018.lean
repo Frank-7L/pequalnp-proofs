@@ -1,6 +1,7 @@
 import PEqualNP.Defs
 
-namespace PEqualNP.Outside.L_meta_48342
+namespace PEqualNP.Outside.L_meta_93018
+namespace L_meta_48342
 def bigNat_0 : Nat := Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x3ffefffb) 64) 0xfff7ffefffbfff7f) 64) 0xfedb7ffdbfff5bbf) 64) 0xff5dbbbffbffbffd) 64) 0xdddb6edfffdfffdf) 64) 0xffb6fffefffebfff) 64) 0xbfff5fffdfffbfff) 64) 0x0
 def bigNat_1 : Nat := Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x4002) 64) 0x2224912000200020) 64) 0x49000100014000) 64) 0x4000a00020004000) 64) 0x0
 def bigNat_2 : Nat := Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x40010004) 64) 0x8001000400080) 64) 0x12480024000a440) 64) 0xa2444004000000) 64) 0x0) 64) 0x0) 64) 0x0) 64) 0x0
@@ -4547,11 +4548,11 @@ theorem solve (s : ℕ) (h : HasCircuitSize 6 target s) :
     exact ⟨hmono, hl⟩
 
 end sixin
-end PEqualNP.Outside.L_meta_48342
+end L_meta_48342
 
 
 
-namespace PEqualNP.Outside.L_meta_93018
+
 
 namespace Dual
 
@@ -4931,15 +4932,15 @@ private def toTarget : Fin 6 → Fin 6 := ![0,1,4,3,2,5]
 private def toReference : Fin 6 → Fin 6 := ![0,1,4,3,2,5]
 
 private theorem refEval : ∀ x : Fin 6 → Bool,
-    (!(target (fun i => !(x (toTarget i))))) = PEqualNP.Outside.L_meta_48342.target x := by
+    (!(target (fun i => !(x (toTarget i))))) = PEqualNP.Outside.L_meta_93018.L_meta_48342.target x := by
   decide +kernel
 
 private theorem targetEval : ∀ x : Fin 6 → Bool,
-    (!(PEqualNP.Outside.L_meta_48342.target (fun i => !(x (toReference i))))) = target x := by
+    (!(PEqualNP.Outside.L_meta_93018.L_meta_48342.target (fun i => !(x (toReference i))))) = target x := by
   decide +kernel
 
 private theorem targetTrue : target (fun _ => true) = true := by decide
-private theorem referenceTrue : PEqualNP.Outside.L_meta_48342.target (fun _ => true) = true := by decide
+private theorem referenceTrue : PEqualNP.Outside.L_meta_93018.L_meta_48342.target (fun _ => true) = true := by decide
 
 theorem replacement (s : ℕ) (h : HasCircuitSize 6 target s) :
     ∃ C : Circuit, Monotone2 C ∧ C.size ≤ s ∧
@@ -4947,7 +4948,7 @@ theorem replacement (s : ℕ) (h : HasCircuitSize 6 target s) :
   obtain ⟨C, fit, sz, eval⟩ := h
   have hTrue : ∃ x : Fin 6 → Bool, C.eval (List.ofFn x) = true :=
     ⟨fun _ => true, (eval _).trans targetTrue⟩
-  have source : HasCircuitSize 6 PEqualNP.Outside.L_meta_48342.target s := by
+  have source : HasCircuitSize 6 PEqualNP.Outside.L_meta_93018.L_meta_48342.target s := by
     have hOld : HasCircuitSize 6 (fun x => !(target (fun i => !x i))) s := by
       refine ⟨dualCircuit 6 C, dualFit fit, ?_, ?_⟩
       · rwa [dualSize]
@@ -4956,7 +4957,7 @@ theorem replacement (s : ℕ) (h : HasCircuitSize 6 target s) :
     obtain ⟨D, good, sizeD, evalD⟩ :=
       Relabel.relabel_size toTarget (fun x => !(target (fun i => !x i))) s hOld
     exact ⟨D, good, sizeD, fun x => (evalD x).trans (refEval x)⟩
-  obtain ⟨B, mono, sizeB, evalB⟩ := PEqualNP.Outside.L_meta_48342.solve s source
+  obtain ⟨B, mono, sizeB, evalB⟩ := PEqualNP.Outside.L_meta_93018.L_meta_48342.solve s source
   have bTrue : ∃ x : Fin 6 → Bool, B.eval (List.ofFn x) = true :=
     ⟨fun _ => true, (evalB _).trans referenceTrue⟩
   refine ⟨Relabel.relabel 6 6 toReference (dualCircuit 6 B),
@@ -4973,4 +4974,3 @@ end PEqualNP.Outside.L_meta_93018
 theorem PEqualNP.Outside.L_meta_93018 : ∀ s : ℕ, PEqualNP.MetaComplexity.HasCircuitSize 6 (fun x : Fin 6 → Bool => Nat.testBit (4276677320 * 2 ^ 32 + 4008216704) (∑ i : Fin 6, if x i then 2 ^ (i : ℕ) else 0)) s → ∃ C : PEqualNP.CircuitLowerBounds.Circuit, PEqualNP.MetaComplexity.Monotone2 C ∧ C.size ≤ s ∧ ∀ x : Fin 6 → Bool, C.eval (List.ofFn x) = Nat.testBit (4276677320 * 2 ^ 32 + 4008216704) (∑ i : Fin 6, if x i then 2 ^ (i : ℕ) else 0) := by
   exact PEqualNP.Outside.L_meta_93018.replacement
 
-#print axioms PEqualNP.Outside.L_meta_93018
